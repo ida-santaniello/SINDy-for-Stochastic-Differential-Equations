@@ -385,6 +385,11 @@ The main simulation parameters, identified coefficients, reconstructed trajector
 
 For reproducibility, the same model parameters and simulation configurations should be used when comparing Approach A and Approach B.
 
+## Acknowledgments
+
+The authors DB, DC, RD, IS, and MT are members of the INdAM Research Group GNCS. This research activity of DB, DC, RD, and IS falls within the activities of PRIN-MUR 2022 project
+``Stochastic numerical modelling for sustainable innovation”, CUP: E53D23017940001, granted by the Italian Ministry of University and Research within the framework of the Call relating to the scrolling of the final rankings of the PRIN 2022 call. Separately, the work of MT was supported by the Italian Ministry of University and Research (MUR) through a PhD grant PNRR DM351/22.  This work has also been supported by the GNCS-INdAM projects.
+
 ## References
 
 [1] D. Breda, D. Conte, R. D’Ambrosio, I. Santaniello, M. Tanveer, *Sparse Identification of Nonlinear Dynamics for Stochastic Delay Differential Equations*, Journal of Computational and Applied Mathematics, **479**, 117247 (2026). https://doi.org/10.1016/j.cam.2025.117247
