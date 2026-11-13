@@ -10,7 +10,7 @@ This repository contains the MATLAB implementation associated with the paper:
 - **Dajana Conte** — Department of Mathematics, University of Salerno.
 - **Ida Santaniello** — Department of Mathematics, University of Salerno.
 - **Raffaele D'Ambrosio** — Department of Information Engineering, Computer Science and Mathematics, University of L'Aquila.
-- **Muhammad Tanveer** — CDLab, Laboratory for Industrial and Applied Mathematics, York University.
+- **Muhammad Tanveer** — CDLab — University of Udine; Laboratory for Industrial and Applied Mathematics, York University.
 
 The repository provides the MATLAB implementation for the data-driven identification of stochastic differential equations (SDEs) using the Sparse Identification of Nonlinear Dynamics (SINDy) framework.
 
