@@ -36,7 +36,7 @@ The numerical experiments compare two approaches for estimating the drift and di
 
 The identification procedure consists of the following steps:
 
-1. Generate stochastic trajectories using the Euler–Maruyama method.
+1. Generate stochastic trajectories using the Euler–Maruyama method following the routines `eulerMaruyama` and `wiener`[6].
 2. Estimate the drift and diffusion covariance using KM, FD, CD, or TR.
 3. Identify the sparse coefficients using SINDy.
 4. Reconstruct the identified stochastic trajectories.
@@ -60,6 +60,21 @@ Reference states with fewer than the required number of neighbors are excluded f
 For the CD and TR estimators, instrumental-variable formulations are used as described in the accompanying paper.
 
 ---
+## Repository Structure
+
+The repository is organized into two main folders:
+
+- **Kubo** – MATLAB implementation for the Kubo oscillator.
+- **SIR** – MATLAB implementation for the stochastic SIR model.
+
+Each folder contains the scripts for both identification approaches:
+
+- `main_ApproachA.m` – Local realizations approach.
+- `main_ApproachB.m` – Multiple trajectories approach.
+
+To reproduce the numerical experiments, navigate to the folder of the selected model and run the corresponding main script, starting with Approach B.
+
+----
 
 ## Execution Order
 
@@ -381,3 +396,6 @@ For reproducibility, the same model parameters and simulation configurations sho
 [4] S. L. Brunton, J. N. Kutz, *Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control*, Cambridge University Press (2019). https://doi.org/10.1017/9781108380690
 
 [5] S. L. Brunton, J. L. Proctor, J. N. Kutz, *Discovering Governing Equations from Data by Sparse Identification of Nonlinear Dynamical Systems*, Proceedings of the National Academy of Sciences, **113**(15), 3932–3937 (2016). https://doi.org/10.1073/pnas.1517384113
+
+[6] R. D’Ambrosio, Numerical Approximation of Ordinary Differential Problems: From Deterministic
+to Stochastic Numerical Methods, Springer Nature Switzerland (2023)
