@@ -6,7 +6,7 @@ function [driftEst, diffusionEst, timeEst, estData] = estimateDriftDiffusionSDE(
 % instrumental-variable regressions of Section 3.2:
 %
 %   - TR : the local increments  dX^{(k,n)} = X^{(k,n+1)} - X^{(n)}.
-%          The trapezoidal identification (31)-(32) is performed directly
+%          The trapezoidal identification (32)-(33) is performed directly
 %          on these increments and on the generated next states, so it
 %          uses neither the true drift nor the true diffusion.
 %
@@ -57,7 +57,7 @@ timeStart = tic;
 
 for n = 1:N_samples
 
-    current_state = X_data(:, n);
+    X_current = X_data(:, n);
 
     rapp = zeros(d, M);
     cov_terms = zeros(d, d, M);
@@ -69,15 +69,13 @@ for n = 1:N_samples
             WincSmall = randn(M, 1);
 
             for l = 1:M
-
                 Winc = sqrt(dt) * WincSmall(l);
-                Xtmp = current_state + dt * f(current_state) + g(current_state) * Winc;
+                Xtmp = X_current + dt * f(X_current) + g(X_current) * Winc;
 
-                increment = Xtmp - current_state;
+                increment = Xtmp - X_current;
 
                 rapp(:, l) = increment / dt;
                 cov_terms(:, :, l) = (increment * increment') / (2 * dt);
-
             end
 
         case 'FD'
@@ -90,13 +88,13 @@ for n = 1:N_samples
                 Winc1 = sqrt(dt) * WincSmall1(l);
                 Winc2 = sqrt(dt) * WincSmall2(l);
 
-                Xtmp1 = current_state + dt * f(current_state) + g(current_state) * Winc1;
+                Xtmp1 = X_current + dt * f(X_current) + g(X_current) * Winc1;
                 Xtmp2 = Xtmp1 + dt * f(Xtmp1) + g(Xtmp1) * Winc2;
 
-                increment1 = Xtmp1 - current_state;
-                increment2 = Xtmp2 - current_state;
+                increment1 = Xtmp1 - X_current;
+                increment2 = Xtmp2 - X_current;
 
-                rapp(:, l) = (-Xtmp2 + 4 * Xtmp1 - 3 * current_state) / (2 * dt);
+                rapp(:, l) = (-Xtmp2 + 4 * Xtmp1 - 3 * X_current) / (2 * dt);
                 cov_terms(:, :, l) = (4 * (increment1 * increment1') - (increment2 * increment2')) / (4 * dt);
 
             end
@@ -114,15 +112,15 @@ for n = 1:N_samples
                 Winc1 = sqrt(dt) * WincSmall1(l);
                 Winc2 = sqrt(dt) * WincSmall2(l);
 
-                Xplus = current_state + dt * f(current_state) + g(current_state) * Winc1;
-                Xminus = current_state - dt * f(current_state) + g(current_state) * Winc2;
+                Xplus = X_current + dt * f(X_current) + g(X_current) * Winc1;
+                Xminus = X_current - dt * f(X_current) + g(X_current) * Winc2;
 
                 increment = Xplus - Xminus;
                 rapp(:, l) = increment / (2 * dt);
                 cov_terms(:, :, l) = (increment * increment') / (4 * dt);
 
-                incPlus(:, l) = Xplus - current_state;
-                incMinus(:, l) = Xminus - current_state;
+                incPlus(:, l) = Xplus - X_current;
+                incMinus(:, l) = Xminus - X_current;
 
             end
 
@@ -141,14 +139,13 @@ for n = 1:N_samples
 
                 Winc = sqrt(dt) * WincSmall(l);
 
-                f_current = f(current_state);
-                g_current = g(current_state);
+                f_current = f(X_current);
+                g_current = g(X_current);
 
-                Xtmp = current_state + dt * f_current + g_current * Winc;
-
+                Xtmp = X_current + dt * f_current + g_current * Winc;
                 f_next = f(Xtmp);
 
-                increment = Xtmp - current_state;
+                increment = Xtmp - X_current;
 
                 incTR(:, l) = increment;
 
@@ -156,9 +153,7 @@ for n = 1:N_samples
                 % Section 3.2 does not use rapp and cov_terms.
 
                 rapp(:, l) = (2 / dt) * increment - f_next;
-
                 corrected_term = 2 * increment - dt * (f_next + f_current);
-
                 cov_terms(:, :, l) = (corrected_term * corrected_term') / (8 * dt);
 
             end
