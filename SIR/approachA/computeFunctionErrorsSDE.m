@@ -132,6 +132,7 @@ if isempty(ind)
 end
 
 Es = E(ind, :);
+
 r = sqrt(mean(Es(:).^2));
 
 end
