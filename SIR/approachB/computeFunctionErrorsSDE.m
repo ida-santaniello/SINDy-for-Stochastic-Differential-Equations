@@ -63,7 +63,7 @@ end
 
 % Identified drift and covariance at the same states
 
-driftHat = Theta_drift * sindyResults.Xi_drift;
+driftHat = Theta_drift * sindyResults.Alpha;
 
 SigmaHat = cell(d, 1);
 
