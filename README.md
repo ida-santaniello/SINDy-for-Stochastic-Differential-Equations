@@ -40,7 +40,7 @@ The identification procedure consists of the following steps:
 2. Estimate the drift and diffusion covariance using KM, FD, CD, or TR.
 3. Identify the sparse coefficients using SINDy.
 4. Reconstruct the identified stochastic trajectories.
-5. Evaluate the absolute errors of the active coefficients, trajectory RMSE, and computational time.
+5. Evaluate the absolute errors for the coefficients of the active functions, trajectory RMSE, and computational time.
 6. Save the numerical results for subsequent analysis.
 
 ### Approach A – Local Realizations [1]
