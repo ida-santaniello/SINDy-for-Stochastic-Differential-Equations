@@ -1,9 +1,4 @@
 # SINDy for Stochastic Differential Equations
-
-This repository contains the MATLAB implementation associated with the paper:
-
-**“A MATLAB Code for Discovering Governing Dynamics in Stochastic Differential Equations Using SINDy”**
-
 **Authors:**
 
 - **Dimitri Breda** — Department of Mathematics, Computer Science and Physics, University of Udine; CDLab.
