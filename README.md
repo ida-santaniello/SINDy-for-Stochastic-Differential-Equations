@@ -387,8 +387,7 @@ For reproducibility, the same model parameters and simulation configurations sho
 
 ## Acknowledgments
 
-The authors DB, DC, RD, IS, and MT are members of the INdAM Research Group GNCS. This research activity of DB, DC, RD, and IS falls within the activities of PRIN-MUR 2022 project
-``Stochastic numerical modelling for sustainable innovation”, CUP: E53D23017940001, granted by the Italian Ministry of University and Research within the framework of the Call relating to the scrolling of the final rankings of the PRIN 2022 call. Separately, the work of MT was supported by the Italian Ministry of University and Research (MUR) through a PhD grant PNRR DM351/22.  This work has also been supported by the GNCS-INdAM projects.
+All authors (DB, DC, RD, IS, MT) belong to the INdAM-GNCS Research Group. Research by DB, DC, RD, and IS was conducted under the framework of the PRIN-MUR 2022 project “Stochastic numerical modelling for sustainable innovation” (CUP: E53D23017940001), supported by MUR following the scrolling of the final rankings for the PRIN 2022 call. MT’s contribution was funded through a PNRR DM351/22 PhD fellowship granted by the Italian Ministry of University and Research. This work was also supported by GNCS-INdAM projects.
 
 ## References
 
